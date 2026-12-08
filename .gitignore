@@ -49,6 +49,8 @@ app.*.map.json
 .env
 .env.local
 .env.production
+config.env
+*.env
 
 # iOS/macOS specific
 **/ios/**/*.mode1v3
