@@ -16,9 +16,7 @@ class SocialAuthDataSourceImpl implements SocialAuthDataSource {
     if (_isInitialized) return;
 
     const serverClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
-    await _googleSignIn.initialize(
-      serverClientId: serverClientId.isEmpty ? null : serverClientId,
-    );
+    await _googleSignIn.initialize(serverClientId: serverClientId.isEmpty ? null : serverClientId);
     _isInitialized = true;
   }
 
@@ -33,10 +31,7 @@ class SocialAuthDataSourceImpl implements SocialAuthDataSource {
         throw ServerException('Failed to get Google ID token');
       }
 
-      final authResponse = await _authClient.signInWithIdToken(
-        OAuthProvider.google,
-        idToken,
-      );
+      final authResponse = await _authClient.signInWithIdToken(OAuthProvider.google, idToken);
 
       if (authResponse.user == null) {
         throw AuthException('Failed to sign in with Google');
@@ -66,7 +61,7 @@ class SocialAuthDataSourceImpl implements SocialAuthDataSource {
     try {
       await _authClient.signInWithOAuth(
         OAuthProvider.github,
-        'com.elgendy.authflowapp://login-callback',
+        'com.mo3taz.authflow://login-callback/', // testaya 1 or 2
       );
     } on AuthException {
       rethrow;

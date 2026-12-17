@@ -1,4 +1,4 @@
-package com.elgendy.auth_flow_app
+package com.mo3taz.auth_flow_app
 
 import io.flutter.embedding.android.FlutterActivity
 

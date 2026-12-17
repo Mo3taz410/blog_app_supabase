@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_underscores
+
 import 'package:blog_app/core/di/injection_container.dart';
 import 'package:blog_app/features/blog/domain/entities/post_entity.dart';
 import 'package:blog_app/features/blog/presentation/bloc/post_query/post_query_bloc.dart';

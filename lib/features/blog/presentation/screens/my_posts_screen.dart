@@ -1,3 +1,5 @@
+// ignore_for_file: unnecessary_underscores
+
 import 'package:blog_app/core/di/injection_container.dart';
 import 'package:blog_app/features/auth/presentation/bloc/session/session_bloc.dart';
 import 'package:blog_app/features/auth/presentation/bloc/session/session_state.dart';
@@ -47,7 +49,10 @@ class MyPostsView extends StatelessWidget {
                   children: [
                     Icon(Icons.edit_note, size: 80, color: Colors.grey[400]),
                     const SizedBox(height: 16),
-                    Text("You haven't written any posts yet", style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.grey)),
+                    Text(
+                      "You haven't written any posts yet",
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.grey),
+                    ),
                   ],
                 ),
               );
@@ -82,16 +87,30 @@ class _MyPostCard extends StatelessWidget {
         leading: post.imageUrl != null
             ? ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.network(post.imageUrl!, width: 60, height: 60, fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(width: 60, height: 60, color: Colors.grey[300], child: const Icon(Icons.image))),
+                child: Image.network(
+                  post.imageUrl!,
+                  width: 60,
+                  height: 60,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) =>
+                      Container(width: 60, height: 60, color: Colors.grey[300], child: const Icon(Icons.image)),
+                ),
               )
             : Container(
                 width: 60,
                 height: 60,
-                decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(8),
+                ),
                 child: const Icon(Icons.article),
               ),
-        title: Text(post.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(
+          post.title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

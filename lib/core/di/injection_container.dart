@@ -52,17 +52,10 @@ final sl = GetIt.instance;
 Future<void> initDependencies() async {
   // ===== Core =====
   sl.registerLazySingleton<AuthClient>(
-    () => AuthClientImpl(
-      Supabase.instance.client.auth,
-      Supabase.instance.client.functions,
-    ),
+    () => AuthClientImpl(Supabase.instance.client.auth, Supabase.instance.client.functions),
   );
-  sl.registerLazySingleton<StorageClient>(
-    () => StorageClientImpl(Supabase.instance.client),
-  );
-  sl.registerLazySingleton<DatabaseClient>(
-    () => DatabaseClientImpl(),
-  );
+  sl.registerLazySingleton<StorageClient>(() => StorageClientImpl(Supabase.instance.client));
+  sl.registerLazySingleton<DatabaseClient>(() => DatabaseClientImpl(Supabase.instance.client));
 
   // ===== Auth DataSources =====
   sl.registerLazySingleton<EmailAuthDataSource>(() => EmailAuthDataSourceImpl(sl()));

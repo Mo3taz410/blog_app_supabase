@@ -29,7 +29,7 @@
                 <string>Editor</string>
                 <key>CFBundleURLSchemes</key>
                 <array>
-                    <string>com.googleusercontent.apps.227132170531-lh279bqkiteephe0lj7es0n02ve6g79l</string>
+                    <string>com.googleusercontent.apps.593794415929-334s71df266tf6agan5ha7j2qn0d9bj2</string>
                 </array>
             </dict>
             <dict>
@@ -37,7 +37,7 @@
                 <string>Editor</string>
                 <key>CFBundleURLSchemes</key>
                 <array>
-                    <string>com.elgendy.authflowapp</string>
+                    <string>com.mo3taz.authflow</string>
                 </array>
             </dict>
         </array>
